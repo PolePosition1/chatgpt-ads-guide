@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatGPT Ads — Starter Guide | Whiskey River Media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C4941F;
+    --gold-light: #E8B94A;
+    --gold-dim: rgba(196,148,31,0.15);
+    --dark: #0D0D0D;
+    --surface: #151515;
+    --surface-2: #1C1C1C;
+    --border: rgba(196,148,31,0.2);
+    --text: #F0EDE8;
+    --text-muted: #8A8278;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding: 52px 0 36px;
+    text-align: center;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--gold-dim);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 24px;
+  }
+
+  .badge-dot {
+    width: 5px;
+    height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 8vw, 42px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    max-width: 320px;
+    margin: 0 auto 28px;
+  }
+
+  .divider {
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 0 auto;
+  }
+
+  /* ─── MINDSET CARD ─── */
+  .mindset-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin: 32px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mindset-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  .mindset-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .mindset-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .mindset-box {
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 14px;
+  }
+
+  .mindset-box .tag {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .mindset-box.old .tag { color: var(--text-muted); }
+  .mindset-box.new .tag { color: var(--gold); }
+
+  .mindset-box p {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  /* ─── SECTION HEADER ─── */
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ─── STEPS ─── */
+  .steps { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+
+  .step {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+
+  .step:hover {
+    border-color: var(--border);
+    transform: translateY(-1px);
+  }
+
+  .step-num {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    background: var(--gold-dim);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gold);
+  }
+
+  .step-body h3 {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 5px;
+    color: var(--text);
+  }
+
+  .step-body p {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+
+  .step-body p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ─── CONTEXT HINT CARD ─── */
+  .hint-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin: 0 0 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hint-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  .hint-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hint-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hint-tag {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .hint-tag.bad { color: #6B6B6B; }
+  .hint-tag.good { color: var(--gold); }
+
+  .hint-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border-left: 3px solid;
+  }
+
+  .hint-text.bad {
+    background: rgba(255,255,255,0.03);
+    border-color: #333;
+    color: var(--text-muted);
+  }
+
+  .hint-text.good {
+    background: var(--gold-dim);
+    border-color: var(--gold);
+    color: var(--text);
+  }
+
+  .hint-arrow {
+    text-align: center;
+    font-size: 18px;
+    color: var(--gold);
+    opacity: 0.5;
+  }
+
+  /* ─── STRUCTURE ─── */
+  .structure-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0 0 32px;
+  }
+
+  .struct-row {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .struct-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 500;
+    min-width: 90px;
+  }
+
+  .struct-detail {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: right;
+    line-height: 1.5;
+  }
+
+  /* ─── CHECKLIST ─── */
+  .checklist {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin: 0 0 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .checklist::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .check-item:last-child { border-bottom: none; }
+
+  .check-box {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 5px;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .check-box svg { display: none; }
+
+  .check-text {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+
+  .check-text strong {
+    display: block;
+    color: var(--text);
+    font-weight: 500;
+    margin-bottom: 1px;
+  }
+
+  /* ─── WRM RULE ─── */
+  .wrm-rule {
+    background: linear-gradient(135deg, rgba(196,148,31,0.08), rgba(196,148,31,0.03));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+    margin: 0 0 32px;
+  }
+
+  .wrm-rule .rule-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .wrm-rule blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .wrm-rule .sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ─── CTA ─── */
+  .cta-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    margin: 0 0 32px;
+  }
+
+  .cta-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .cta-block p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: #0D0D0D;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    padding: 13px 28px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .cta-btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center;
+    padding: 16px 0 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .footer p {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="badge"><span class="badge-dot"></span> Now in Beta</div>
+    <h1>Advertise Inside<br><em>Conversations.</em></h1>
+    <p>The no-fluff starter guide to getting your business live on ChatGPT Ads — built by Whiskey River Media.</p>
+    <div class="divider"></div>
+  </div>
+
+  <!-- MINDSET SHIFT -->
+  <div class="mindset-card">
+    <div class="mindset-label">The Mindset Shift</div>
+    <div class="mindset-compare">
+      <div class="mindset-box old">
+        <div class="tag">Old Way</div>
+        <p>"What keyword are they searching?"</p>
+      </div>
+      <div class="mindset-box new">
+        <div class="tag">New Way</div>
+        <p>"What problem are they trying to solve?"</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCOUNT SETUP STEPS -->
+  <div class="section-label">Account Setup</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <h3>Create Your Ads Manager Account</h3>
+        <p>Go to <a href="https://ads.openai.com" target="_blank" style="color:var(--gold);text-decoration:none;font-weight:600;">ads.openai.com</a> and sign in with your business email. Agencies: one account per client — never combine.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <h3>Complete Account Info</h3>
+        <p>Add your <strong>brand name</strong>, <strong>logo</strong>, and confirm how you want to appear in the ad unit. First impressions are set here.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <h3>Set Up Billing</h3>
+        <p>Campaigns <strong>won't deliver</strong> until billing is complete. You'll need: business name, address, invoice email, and payment method.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-body">
+        <h3>Verify Your Business</h3>
+        <p>OpenAI reviews your eligibility. Before submitting, confirm your <strong>claims are accurate</strong>, your offer is in a supported category, and landing pages match.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">05</div>
+      <div class="step-body">
+        <h3>Invite Your Team</h3>
+        <p>Add your media buyer, creative strategist, and analytics lead. Everyone who touches the account should have their own access.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMPAIGN STRUCTURE -->
+  <div class="section-label">Campaign Structure</div>
+  <div class="structure-grid">
+    <div class="struct-row">
+      <div class="struct-label">Campaign</div>
+      <div class="struct-detail">Objective · Budget · Dates · Country</div>
+    </div>
+    <div class="struct-row">
+      <div class="struct-label">Ad Group</div>
+      <div class="struct-detail">One intent · Context hints · CPC bid</div>
+    </div>
+    <div class="struct-row">
+      <div class="struct-label">Ad</div>
+      <div class="struct-detail">Title · Copy · Image · Landing page</div>
+    </div>
+  </div>
+
+  <!-- BUILD STEPS -->
+  <div class="section-label">Build Your Campaign</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">06</div>
+      <div class="step-body">
+        <h3>Write Your Context Hints</h3>
+        <p>These are <strong>not keywords</strong>. Describe the real situation your buyer is in. One focused theme per ad group.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">07</div>
+      <div class="step-body">
+        <h3>Create Your Ad</h3>
+        <p>Each ad needs a <strong>clear title</strong>, copy that adds detail (not just repeats the title), a clean image, and a landing page matched to the intent.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">08</div>
+      <div class="step-body">
+        <h3>Add UTM Tracking</h3>
+        <p>Tag every URL. Use <strong>utm_source=chatgpt</strong> so you can isolate ChatGPT traffic in your analytics from day one.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTEXT HINT EXAMPLE -->
+  <div class="section-label">Context Hints — The Right Way</div>
+  <div class="hint-card">
+    <div class="hint-row">
+      <div class="hint-item">
+        <div class="hint-tag bad">❌ Weak</div>
+        <div class="hint-text bad">marketing</div>
+      </div>
+      <div class="hint-arrow">↓</div>
+      <div class="hint-item">
+        <div class="hint-tag good">✓ Strong</div>
+        <div class="hint-text good">founder trying to fix inconsistent lead generation before hiring a full-time CMO</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRE-LAUNCH CHECKLIST -->
+  <div class="section-label">Pre-Launch Checklist</div>
+  <div class="checklist">
+    <div class="check-item">
+      <div class="check-box"></div>
+      <div class="check-text"><strong>Account verified &amp; billing active</strong>Campaigns can't run without it</div>
+    </div>
+    <div class="check-item">
+      <div class="check-box"></div>
+      <div class="check-text"><strong>Landing pages are live &amp; specific</strong>No homepage-only traffic</div>
+    </div>
+    <div class="check-item">
+      <div class="check-box"></div>
+      <div class="check-text"><strong>Claims are accurate &amp; supportable</strong>No unsupported guarantees</div>
+    </div>
+    <div class="check-item">
+      <div class="check-box"></div>
+      <div class="check-text"><strong>3–5 ad groups with focused context hints</strong>One intent per group</div>
+    </div>
+    <div class="check-item">
+      <div class="check-box"></div>
+      <div class="check-text"><strong>3–5 ad variations per ad group</strong>Give the system room to learn</div>
+    </div>
+    <div class="check-item">
+      <div class="check-box"></div>
+      <div class="check-text"><strong>UTM tracking on every URL</strong>Measure from day one</div>
+    </div>
+    <div class="check-item">
+      <div class="check-box"></div>
+      <div class="check-text"><strong>Starting CPC: $3–$5 / 14–30 day test</strong>Learn before you scale</div>
+    </div>
+  </div>
+
+  <!-- WRM RULE -->
+  <div class="wrm-rule">
+    <div class="rule-label">The WRM Rule</div>
+    <blockquote>"Hope is Not a Strategy."</blockquote>
+    <p class="sub">AI-native advertising rewards usefulness, not volume. The brand that understands the buyer's problem best will win.</p>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-block">
+    <h3>Want the Full Setup Checklist?</h3>
+    <p>Comment <strong>CHATGPT ADS</strong> below and we'll send you the complete Whiskey River Media onboarding guide — free.</p>
+    <a href="https://WhiskeyRiverMedia.com" target="_blank" class="cta-btn">WhiskeyRiverMedia.com →</a>
+    <div style="margin-top:16px;">
+      <a href="mailto:info@WhiskeyRiverMedia.com" style="font-size:13px;color:var(--gold);text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        info@WhiskeyRiverMedia.com
+      </a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="brand">Whiskey River Media</div>
+    <p>AI Systems · Strategy · Performance Marketing</p>
+    <p style="margin-top:6px;">
+      <a href="https://WhiskeyRiverMedia.com" target="_blank" style="color:var(--gold);text-decoration:none;font-size:12px;">WhiskeyRiverMedia.com</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:info@WhiskeyRiverMedia.com" style="color:var(--text-muted);text-decoration:none;font-size:12px;">info@WhiskeyRiverMedia.com</a>
+    </p>
+  </div>
+
+</div>
+</body>
+</html>
